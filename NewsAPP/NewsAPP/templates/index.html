@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Stay informed with the latest news from around the world. Global News Hub brings you trending stories, breaking news, and in-depth articles from trusted sources.">
+    <meta name="keywords" content="news, breaking news, world news, trending, headlines">
+    <meta name="author" content="Global News Hub">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Global News Hub - Your Gateway to World News">
+    <meta property="og:description" content="Discover trending stories and breaking news from around the globe">
+    <meta property="og:image" content="/static/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Global News Hub">
+    <meta name="twitter:description" content="Discover trending stories and breaking news from around the globe">
+
+    <title>Global News Hub - Your Gateway to World News</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="logo-section">
+                    <div class="logo">📰</div>
+                    <div>
+                        <h1>Global News Hub</h1>
+                        <p>Discover stories that matter, from around the world</p>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <svg id="theme-icon-sun" style="display: none;" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    <svg id="theme-icon-moon" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <span id="theme-text">Light</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Trending Topics -->
+        <section class="trending">
+            <h2 class="trending-title">Trending Topics</h2>
+            <div class="trending-chips">
+                <button class="chip" data-topic="technology">Technology</button>
+                <button class="chip" data-topic="business">Business</button>
+                <button class="chip" data-topic="sports">Sports</button>
+                <button class="chip" data-topic="entertainment">Entertainment</button>
+                <button class="chip" data-topic="science">Science</button>
+                <button class="chip" data-topic="health">Health</button>
+                <button class="chip" data-topic="politics">Politics</button>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <form id="search-form">
+                <div class="input-group">
+                    <label class="input-label" for="keyword">Search Keywords</label>
+                    <input type="text" id="keyword" placeholder="e.g., AI, Climate, Bitcoin" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="language">Language</label>
+                    <select id="language">
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ru">Russian</option>
+                        <option value="ar">Arabic</option>
+                        <option value="zh">Chinese</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="sort-by">Sort By</label>
+                    <select id="sort-by">
+                        <option value="publishedAt">Latest</option>
+                        <option value="relevancy">Most Relevant</option>
+                        <option value="popularity">Most Popular</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="search-btn">
+                    <span>Search News</span>
+                </button>
+
+                <button type="button" class="advanced-toggle" id="advanced-toggle">
+                    <span>Advanced Filters</span>
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+
+                <div class="advanced-filters" id="advanced-filters">
+                    <div class="input-group">
+                        <label class="input-label" for="from-date">From Date</label>
+                        <input type="date" id="from-date">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="to-date">To Date</label>
+                        <input type="date" id="to-date">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="page-size">Results Per Page</label>
+                        <select id="page-size">
+                            <option value="20">20</option>
+                            <option value="40">40</option>
+                            <option value="60">60</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- News Container -->
+        <main id="news-container">
+            <!-- News cards will be dynamically inserted here -->
+        </main>
+
+        <!-- Back to Top Button -->
+        <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                    d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z"
+                    clip-rule="evenodd"></path>
+            </svg>
+        </button>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <a href="https://newsapi.org/" target="_blank" rel="noopener noreferrer">NewsAPI</a> |
+                Built with ♥ for news enthusiasts</p>
+            <p style="margin-top: 0.5rem; font-size: 0.875rem;">
+                Data updates every 5 minutes | <span id="last-updated"></span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
